@@ -1,0 +1,308 @@
+[00:00] -> [00:17]: I'm Tom Gillis. I'm the general manager for Infrastructure and Security Products here at Cisco. Russ?
+[00:17] -> [00:22]: Hi, I'm Russ Smoke. I'm a vice president in the Security and Trust Organization reporting to our
+[00:22] -> [00:28]: team security officer and I look after vulnerability management and offensive security for Cisco.
+[00:28] -> [00:33]: So Russ and I have been working together for many years. I build products, he breaks the products
+[00:33] -> [00:39]: and I must say he and his team quite good at it, right? And we're working together for a common cause
+[00:39] -> [00:45]: which is to make sure that our customers has infrastructure which is safe, resilient, and trustworthy.
+[00:45] -> [00:51]: And that matters more than ever these days because the whole landscape is being changed by the power
+[00:51] -> [00:57]: of what we call frontier models which is the new models from the major providers that is really,
+[00:57] -> [01:02]: really taking a step forward with our capabilities. As we got our hands on these next generation
+[01:02] -> [01:09]: frontier models, there's been a shift in what the models are capable of, what we find, and that
+[01:09] -> [01:15]: shift is leading to what I'm going to argue is pretty significant changes in the way that we think
+[01:15] -> [01:22]: about building, testing, deploying, and most importantly for this audience operating infrastructure
+[01:22] -> [01:28]: at scale. So let's start from the beginning. Yeah, Russ, I'd absolutely agree. The introduction
+[01:28] -> [01:35]: of frontier models have really changed this cybersecurity game from one of being very operationally
+[01:35] -> [01:41]: focused, very conservative and in some cases a lot of risk management and in some cases risk averse
+[01:41] -> [01:48]: to one where we're going to have to move at machine speed the days of taking weeks and months to
+[01:48] -> [01:54]: qualify software and take long periods of time to upgrade software really over. The adversaries
+[01:54] -> [01:58]: are going to find these vulnerabilities in a matter of days, they're going to find exploits in
+[01:58] -> [02:05]: hours. And it's our job as defenders to enable our customers to go out and protect themselves.
+[02:05] -> [02:09]: Yeah, so we're kind of jumping to the punchline here and I think the punchline for our audience is
+[02:09] -> [02:17]: that I call it the summer of health. It's going to be some turbulent times because
+[02:17] -> [02:24]: every piece of software, everywhere in the industry like the thermostat on your wall has software in
+[02:24] -> [02:30]: it. All of these software components have vulnerabilities that will need to be fixed. And so that's
+[02:30] -> [02:35]: going to create a scramble of patching. But when we emerge through this turbulence summer,
+[02:36] -> [02:40]: I believe that we the industry can can be in a much better place and that we're going to have
+[02:40] -> [02:47]: truly adopted more of a CICD philosophy that agile constantly taking lots of little steps
+[02:47] -> [02:51]: to upgrade our infrastructure, which will make the upgrades easier. No more gut wrenching,
+[02:51] -> [02:57]: a heart stopping like oh my god, I took it offline and now I can't get it to reboot type of upgrades
+[02:58] -> [03:03]: and will be more secure in the process, which is you know, I think encouraging. But Russ,
+[03:03] -> [03:08]: let's maybe start from the beginning. You and your team have been doing you know, red teaming and
+[03:08] -> [03:15]: product testing for years now and we've been using AI tools for a long time. What changed?
+[03:15] -> [03:21]: What's different now? Sure. So, you know, we certainly have been using AI enablement in the
+[03:21] -> [03:27]: offensive security world for several years. We've really changed for us in the last few months
+[03:27] -> [03:33]: or two things, right? There were step function increase increase in capability and quality for
+[03:33] -> [03:40]: the frontier models for sure. So, the mythos models, the open AI models that are out there in the
+[03:40] -> [03:46]: world today absolutely do do a better job with cybersecurity. But what are the discoveries that
+[03:46] -> [03:52]: we made as an offensive team is that the driver or the user of the model actually makes as big a
+[03:52] -> [03:57]: difference as the model. So, we're able to take all the experience of an offensive security team
+[03:57] -> [04:02]: that has 20 plus years of Cisco knowledge and now we're able to do that at machine speeds. We're
+[04:02] -> [04:09]: able to get through more products, more coverage, more features and in the agents just don't take
+[04:09] -> [04:15]: vacation and they don't shut down. They run constantly and this allows us to bring really high
+[04:15] -> [04:22]: fidelity vulnerabilities and areas for architectural improvement in the code that we take to engineering
+[04:22] -> [04:27]: and for everything we bring our engineering partners we bring a proof of concept and we bring
+[04:27] -> [04:33]: our recommendation on a patch. So, it really has just changed the entire relationship between
+[04:33] -> [04:38]: an offensive team and an engineering team. It's much less adversarial and there's much less
+[04:38] -> [04:45]: back and forth and much less debate on the findings which has really allowed us to increase
+[04:45] -> [04:51]: the velocity of fixes and we have the capability in some cases to actually refactor features
+[04:52] -> [04:55]: if the density of the vulnerabilities are too deep in that particular feature.
+[04:56] -> [05:01]: Let's pick that up. So, I think one of the more interesting developments is anyone in the software
+[05:01] -> [05:09]: industry has been using AI coding tools for more than a year now, a couple of years. What I observe
+[05:09] -> [05:12]: looking at our software development teams is that with the previous generation of models
+[05:14] -> [05:20]: for a new project, something Greenfield where we're starting from scratch, we would get
+[05:21] -> [05:26]: a 20X increase in productivity. It's just a surge in productivity. You couldn't miss it,
+[05:26] -> [05:32]: right? A small team using these models could create really, really big things. But we struggled
+[05:32] -> [05:39]: to get that same productivity on a complex product which has lots and lots of code. So, think about
+[05:39] -> [05:45]: Asisco, Catalyst Switch, Asisco Firewall. These are products that have been developed over a decade
+[05:45] -> [05:53]: and that have many, many million lines of codes. So, in my view, this is one of the big changes
+[05:53] -> [05:58]: is that the new class of models coming from the model providers, these what we call Frontier models,
+[05:59] -> [06:05]: are capable of understanding these large, complex products in their entirety.
+[06:05] -> [06:10]: And that's because they can understand them in their entirety, they can look for these kind of
+[06:10] -> [06:16]: unusual circumstances where I change the state of this process and then it changes the state
+[06:16] -> [06:20]: over here and then it goes to this thing and then it finds this. And so, there's these kind of
+[06:20] -> [06:26]: chain of events that will lead to a vulnerability. They're finding vulnerabilities that are best
+[06:26] -> [06:30]: humans that have been looking at this code for a decade have not been able to find. So, that's a
+[06:30] -> [06:37]: big development. But at the same time, you alluded to this is super important. Because they understand
+[06:37] -> [06:44]: the model in its entirety, they're able to help us develop new approaches to these complex
+[06:44] -> [06:49]: products and to fix the vulnerabilities, but not just fix the vulnerabilities to look at the
+[06:49] -> [06:54]: kind of basics of the code and to shrink the code base and to compact it so that we can prevent
+[06:55] -> [07:00]: you know future vulnerabilities as well. And that's a leap forward, right? We have not been
+[07:00] -> [07:03]: able to do that with the previous generation models. Do you think that's a fair assessment
+[07:04] -> [07:09]: I think it is a fair assessment. I mean, the context windows, the ability for these models to
+[07:09] -> [07:15]: look at things in context has absolutely improved. But in some cases, we use open-weight models to do
+[07:15] -> [07:20]: some of that work as well, right? So, we balance, we have a we have a we call a harness at Cisco,
+[07:20] -> [07:25]: where we have a group of models that do purpose-built activities. So, for things that we need,
+[07:25] -> [07:30]: you know, deep inspection and deep context, we'll use a frontier model. But if we aren't
+[07:30] -> [07:36]: writing a bug report or suggesting a patch or creating documentation, we use other models, right?
+[07:36] -> [07:42]: And we pull all that data together, the other forward step that we were able to make with
+[07:42] -> [07:47]: these models is the frontier models as we're operating them. We're actually able to go from a
+[07:47] -> [07:53]: static review of our code. So, we index software, we look we look for vulnerabilities through what
+[07:53] -> [07:59]: is effectively static analysis at high speeds. It does a really good job. The false positive
+[07:59] -> [08:05]: rates are lower than those in the past, but they're still quite high. But then we take that data
+[08:05] -> [08:10]: and we move it into a live testing environment. And that's where the offensive security,
+[08:10] -> [08:15]: you know, capabilities at Cisco really start to shine. We put everything we know about the product
+[08:15] -> [08:21]: into a folder. We work through, we, we talk about all the architectural issues, the threat models,
+[08:21] -> [08:26]: it's SDL status, all the vulnerabilities we've ever found in the product and documentation.
+[08:27] -> [08:32]: And we turn these agents loose to go exploit these boxes using what they have discovered through
+[08:32] -> [08:39]: static analysis and research. And these agents just go, you know, do the device piece by piece if
+[08:39] -> [08:44]: it needs to configure a new protocol, they get configured. If it needs to download, you know,
+[08:44] -> [08:50]: a different set of tools to go do some reverse engineering, they will do that. And this orchestrated
+[08:50] -> [08:55]: a group of models that we have in this layer we have have just taken us to a level where we're doing
+[08:55] -> [09:01]: this at machine speed. The offensive security team at Cisco is less than 100 people,
+[09:01] -> [09:06]: but we're getting the productivity over 500 engineers right now at senior engineering levels.
+[09:06] -> [09:10]: So the productivity has just been astronomical all along with the quality.
+[09:10] -> [09:14]: Yeah, so I'll talk in a rest because it always says things that are interesting. There's a
+[09:14] -> [09:18]: couple of points that I want to pick up from what you said. The first thing we just established
+[09:18] -> [09:23]: is that these new models can understand the complex code base. And what this means for our customers
+[09:23] -> [09:27]: is that we're going to be able to provide fixes and improvements to those complex code bases.
+[09:27] -> [09:32]: The second thing you said, which I think is really interesting, is your observation was that the
+[09:32] -> [09:38]: model by itself is sort of okay from an attacker's point of view. But when you put the model
+[09:38] -> [09:44]: into the hands of a skilled attacker that understands the context of what they're doing, that's
+[09:45] -> [09:47]: where you see the big result. Am I saying that right?
+[09:48] -> [09:54]: That is absolutely fair. We get another layer or another step function improvement in findings
+[09:54] -> [10:00]: when we add the live testing and the knowledge and the experience of the offensive team. And
+[10:00] -> [10:05]: what it really does is it helps us bring in incredibly high fidelity set of vulnerabilities.
+[10:05] -> [10:10]: It allows us to change them together in attack chains and create proof of concept. So when we
+[10:10] -> [10:16]: go when we turn these over to engineering, there's a deep understanding of what happened, why it
+[10:16] -> [10:21]: happened. And there's actually guidance in our documentation that we give to engineering on how
+[10:21] -> [10:27]: best to fix it. One of the other advantages that we've really taken hold of is to be able to create
+[10:27] -> [10:32]: test cases to go validate the fix. So where it can find a vulnerability, it can create a thousand
+[10:32] -> [10:39]: test cases in seconds to go exercise our fix and make sure that we don't have additional issues.
+[10:39] -> [10:45]: And we've actually seen testing turn out new new vulnerabilities, right? A of even an AI generated
+[10:46] -> [10:50]: of vulnerability findings. So we're seeing the agents and the skills they're learning.
+[10:51] -> [10:57]: And I can even antidotely say that if we went back and we've done this and scanned a product that
+[10:57] -> [11:03]: we did three weeks ago with the same set of harnesses, we're finding new vulnerabilities to
+[11:03] -> [11:08]: space learning. Another important point that we got to make here is that sometimes I think
+[11:08] -> [11:13]: customers would like to think, oh my gosh, these new tools find every single vulnerability,
+[11:13] -> [11:16]: you know, the theoretically possible. So once we get through the summer of turbulence,
+[11:17] -> [11:22]: I'll be done. There'll be no more software vulnerabilities. Unfortunately gang, that's not the case,
+[11:22] -> [11:26]: right? There are new vulnerabilities. There are, you know, as the code changes and mature as there are,
+[11:26] -> [11:33]: you know, new ways to exploit it. And the tools are incredibly good at finding those new ways. And so,
+[11:34] -> [11:38]: so we as an industry, we've got to get ourselves in a position that this is an ongoing state.
+[11:38] -> [11:43]: And that the bad guys, the real adversaries, not Russ and his team, but like the real, real foes,
+[11:43] -> [11:49]: are going to have the ability to find and exploit these vulnerabilities at a speed that was never
+[11:49] -> [11:56]: possible before. And we, the industry, have to make structural changes about how we manage
+[11:56] -> [12:01]: and update our infrastructure. We simply can't live in a world where we're running, you know,
+[12:01] -> [12:08]: sort of old systems that haven't been updated. And so we've got to bring the CICD philosophy,
+[12:08] -> [12:13]: more continuous updates into the infrastructure. What that means as a vendor is that we're going to
+[12:13] -> [12:20]: make it easier to do these upgrades. But as a customer, you know, we need to start thinking about
+[12:20] -> [12:24]: an operating model where we're not hardening our data center infrastructure and updating it once
+[12:24] -> [12:29]: a year. But we're going to be moving to much more frequent updates, like is a quarterly update
+[12:29] -> [12:34]: reasonable, you know, like where do you see this going? I think model is just going to vary,
+[12:34] -> [12:39]: and it's going to be based on product. Yeah, it's going to be based on its position and risk
+[12:39] -> [12:44]: factor in the network edges and firewalls may have a different cadence than something hardened
+[12:44] -> [12:50]: inside of a data center. So it's going to depend. But the volume is going to increase. And I think
+[12:50] -> [12:58]: even after we finish the summer of turbulence as you're using it for mythos, the overall pace
+[12:58] -> [13:04]: of vulnerability disclosure and vulnerability discovery is going to stay at a higher base volume
+[13:04] -> [13:08]: level than the industry has ever seen before. It's going to continue. Models are going to get
+[13:08] -> [13:14]: better. We're going to find new things. And I can say, you know, right now in Cisco,
+[13:15] -> [13:19]: for everything that we've worked on so far and everything that we're finding, we haven't discovered
+[13:19] -> [13:25]: a novel new type of vulnerability. It's more of what we've all experienced in industry.
+[13:25] -> [13:30]: I think we can expect, you know, in more advanced models, maybe to start finding new vulnerabilities
+[13:30] -> [13:36]: or new classes of vulnerabilities that we may not understand. So we need to be in a mode to
+[13:36] -> [13:43]: upgrade and respond quickly. And being flexible and being able to upgrade still doesn't reduce
+[13:43] -> [13:48]: our responsibility to have high availability. The devices should have five, nine, seven,
+[13:48] -> [13:53]: nines of availability should run. But when you choose to take them down, you should be able to
+[13:53] -> [13:59]: take them down, upgrade them, have a resilient infrastructure that allows you to upgrade in stages.
+[13:59] -> [14:05]: Because we all understand what availability means. But I think the bias or the culture that
+[14:05] -> [14:13]: just has to change for infrastructure is we have a bias of mitigate and work around to save
+[14:13] -> [14:19]: downtime. And that is going to have to invert to one of upgrade. It may be very temporary
+[14:19] -> [14:25]: mitigations and then upgrade. But the concept of holding out for months and years before you
+[14:25] -> [14:30]: upgrade are just frankly going to be over for decades. People have been operating infrastructure
+[14:30] -> [14:35]: this way where you kind of resist the upgrade. You know, you're like, oh, God, I got upgrade.
+[14:35] -> [14:39]: And you do the upgrade, you know, Christmas Eve or New Year's Eve or the Fourth of July when
+[14:39] -> [14:46]: things are quiet, hopefully. So that's got to change almost a year ago, about eight months ago,
+[14:47] -> [14:55]: we embedded the Tetragon agent into our Nexus operating system and XOS. And what this allows us to
+[14:55] -> [15:02]: do is when we discover a vulnerability in our own code, so in our operating system, we can create
+[15:02] -> [15:08]: a compensating control that you can deploy in a switcher router without rebooting that switcher
+[15:08] -> [15:14]: router. And notice, I did not use the word patch. This is not a patch. It doesn't obviate the need
+[15:14] -> [15:20]: to patch. It doesn't modify the binaries that are running in any way. So it has very high levels
+[15:20] -> [15:28]: of stability. But what it is is it's a pinpoint policy change. And it could be as precise as if this
+[15:28] -> [15:36]: process tries to access this file, don't allow that. And what we see is we can implement a compensating
+[15:36] -> [15:41]: control. We've virtually no impact on system resources on the machine. Like the CPU utilization
+[15:41] -> [15:47]: doesn't change. I never say never like we're always very careful to make sure that new controls we
+[15:47] -> [15:53]: issue meet that same test. But the idea here is that you can apply these we call them vulnerability
+[15:53] -> [16:00]: shields onto a system while it's running without rebooting the system. And we're building the
+[16:00] -> [16:04]: management mechanisms you can test one, then you can put two, then you do four, do you get on
+[16:04] -> [16:12]: kind of a phase rollout. And so the idea here is that if we discover something new in between
+[16:12] -> [16:17]: your maintenance windows, you have the ability to put this a finger in the deck, right? It's
+[16:17] -> [16:22]: emergency control that you can put on a running system that can provide compensating controls
+[16:22] -> [16:27]: to shield those vulnerabilities. And as I said before, I'm going to say it again, it does not
+[16:27] -> [16:30]: eliminate the need to patch. We still want to go through and patch and we want to update these
+[16:30] -> [16:36]: systems more frequently. You did it. But Russell, from your perspective, does a big deal? It's just
+[16:36] -> [16:42]: kind of a incremental thing or is this like a meaningful step forward? I think for embedded systems,
+[16:42] -> [16:49]: it's going to be a really big deal. It's going to allow you to do very short-term mitigations while
+[16:49] -> [16:55]: you're moving the patch really quickly. The reality is many of these things are not going to
+[16:55] -> [17:02]: stack up in a unit right there. Very pinpoint. And they're going to be built for issues that
+[17:02] -> [17:07]: are super critical that we know may or may or may or be an exploit or potentially going to be
+[17:07] -> [17:13]: exploited. The concept of building tens of thousands of these things for every CD is not
+[17:13] -> [17:20]: more after these are emergency controls. Correct. But that also ties into the need to stay current
+[17:20] -> [17:26]: in hygiene, right? These are technologies that are not built for products that we put in the
+[17:26] -> [17:33]: market 15 years ago, 10 years ago. So currency and making sure that in the life, into support
+[17:33] -> [17:39]: things in your network are migrated out or if they can't be deeply protected in other parts of
+[17:39] -> [17:46]: the network. Because these kinds of technologies are out on the edge and they're newer technologies
+[17:46] -> [17:52]: and they rely on all the capabilities that we've built over years with better speed, better
+[17:52] -> [17:58]: scale and better resiliency in the product. So these are not a silver bullet, but they are
+[17:58] -> [18:02]: certainly something to help you mitigate and protect. Yeah, let's be specific about this. So
+[18:03] -> [18:08]: as Russell alluded to, we've been shifting this in the Nexus operating system, which is our data
+[18:08] -> [18:14]: center switch for many months now. And it is a software upgrade. It'd be perfectly clear. This
+[18:14] -> [18:20]: is free. This is function now that's built in to the product. It doesn't require any particular
+[18:20] -> [18:27]: hardware. And we are able to implement this feature on every version of a supported version
+[18:27] -> [18:32]: of an Nexus switch. So that's a really, really good sign. Now there's another thing you said earlier
+[18:32] -> [18:39]: that I want to circle back to. It was an observation you made that sometimes your team didn't have
+[18:39] -> [18:44]: access to or didn't need access to the source code. These models in the hands of, you know,
+[18:45] -> [18:52]: your red teaming adversaries. These models are capable of finding these vulnerabilities on a
+[18:52] -> [18:56]: running system just by exercising the APIs. Obviously, they're going to be more effective when they
+[18:56] -> [19:03]: have source, but they can just do it to any running system. True. They will absolutely find
+[19:03] -> [19:09]: exploitable vulnerabilities against live configured systems. We get a step increase when we have
+[19:09] -> [19:14]: access to source code so we can go deeper. But there is absolutely a capability to find
+[19:14] -> [19:19]: vulnerabilities. And it's going to depend on the operating system, the language it's written in.
+[19:19] -> [19:25]: Your knowledge is going to vary. Yeah. So I think web applications will be easier to find vulnerabilities
+[19:25] -> [19:31]: in than deep embedded C or some of the other programs that it does. It is absolutely a capability.
+[19:31] -> [19:35]: Yeah, which brings us to kind of the next chapter of the story, which is for our customers.
+[19:36] -> [19:41]: All the conversation we've had has been talking about how do we make the infrastructure more resilient,
+[19:41] -> [19:47]: more dynamic, right, more secure. But what about the applications that run on that infrastructure?
+[19:47] -> [19:52]: And I think this is a major, major concern for customers because many customers have
+[19:53] -> [19:57]: hundreds or thousands of applications. Sometimes they're third party stuff that they don't control
+[19:57] -> [20:01]: or sometimes they're in house applications that were written, but the person that wrote that
+[20:01] -> [20:06]: and the architects have long since retired and someone's got to fix all this stuff.
+[20:06] -> [20:11]: And so I think one of the things that Cisco is doing that is interesting is we're taking the same
+[20:11] -> [20:19]: philosophies that we have about providing dynamic, compensating controls to our own application,
+[20:19] -> [20:23]: which is network operating systems and control planes. And we're making it available for our
+[20:23] -> [20:29]: customers so they can provide compensating controls that can shield vulnerabilities in their own
+[20:29] -> [20:36]: applications while the app teams go about the job of updating and patching those applications,
+[20:36] -> [20:43]: which as we know from log4j, that could take months, right? That is not a small undertaking.
+[20:43] -> [20:50]: And so there's a couple layers of defense that we have here and this shouldn't be too new to
+[20:50] -> [20:54]: any of our listeners, but it's still pretty important. The first, and I'm going to, and Russ, I want you
+[20:55] -> [21:01]: to read team what I'm going to say here, but segmentation is just a good, common sense approach.
+[21:01] -> [21:05]: And the more fine-grained your segments, the better you're going to be because we have to make
+[21:05] -> [21:10]: the assumption that there are vulnerabilities in the code and that the adversaries are going
+[21:10] -> [21:14]: to find them and they're going to compromise the endpoint. It's going to happen. That's the
+[21:14] -> [21:18]: principle of zero trust, but it's more true than ever before. So let's make it difficult for them
+[21:19] -> [21:23]: to move around. Let's put walls in place that can contain the blast radius.
+[21:24] -> [21:31]: You agree segmentation has always mattered, but boy, let's double down that question.
+[21:31] -> [21:36]: Especially if you need to defend parts of your network that you perhaps can upgrade or have
+[21:37] -> [21:43]: devices that have limitations for modern technology. So protecting your all-sense,
+[21:43] -> [21:50]: it's on blasts and applications of course, right? And on top of that, all the things that we all
+[21:50] -> [21:55]: should be doing matter, multi-facts of authentication, understanding your inventory,
+[21:56] -> [22:02]: software currency, end of life, end of support, moving out of the network, or being diminished in
+[22:02] -> [22:08]: the network, all of the things matter. They just matter at a much greater depth and speed at this point.
+[22:08] -> [22:13]: Right. So segmentation has always been something that is part and parcel to a network.
+[22:13] -> [22:16]: Therefore, Cisco, the networking company has always been really good at segmentation.
+[22:17] -> [22:23]: You can do course chunks of segmentation, the LANs, EVPN fabrics, etc. We've taken a step
+[22:23] -> [22:28]: further where we can do segmentation, where we can put a layer four, stateful firewall,
+[22:28] -> [22:32]: very high performance with hardware acceleration. We bake that right into a switch.
+[22:33] -> [22:38]: So every switch port gets its own little baby firewall, right? And it allows you to create
+[22:38] -> [22:44]: much more fine-grained segments that have true, stateful inspection. And we think that's
+[22:44] -> [22:49]: more important than ever before. The way you do this is called a smart switch. So it's a type of
+[22:49] -> [22:56]: switch that can do very, very high performance segmentation at scale. And then the software that
+[22:56] -> [23:00]: goes along with that is what we call hypershield. Now, building up a layer from that,
+[23:01] -> [23:07]: having the ability to apply compensating controls, even like on a foundational issue, like an
+[23:07] -> [23:12]: operating system vulnerability. So the Linux kernel had a bunch of very significant vulnerabilities.
+[23:13] -> [23:20]: With hypershield, we have the ability to provide compensating controls that can shield
+[23:20] -> [23:27]: those application vulnerabilities as well as the infrastructure, right? And so you can do segmentation
+[23:27] -> [23:33]: and you can shield your vulnerabilities for our customers' applications. And I think that's
+[23:33] -> [23:40]: going to matter a lot because, as you said, the tools don't need source, right? If you've got
+[23:40] -> [23:44]: some custom app that you built in your environment, like the tools are going to keep poking at,
+[23:44] -> [23:48]: especially if it's web-facing, right? The tools are going to keep poking at it until it find vulnerabilities.
+[23:48] -> [23:54]: And it may take months for the app teams to be able to patch all these things. And so having the
+[23:54] -> [23:59]: ability to put a dynamic control in place that doesn't touch or modify the binary of that app,
+[24:00] -> [24:05]: but can shield that vulnerability, we think that's super important. So it's a multi-layered approach,
+[24:05] -> [24:10]: segmentation is a foundation, and then the more sophisticated compensating controls for the application,
+[24:11] -> [24:17]: that's going to matter. So in this post-methos world, what our customers need to think about is a
+[24:17] -> [24:21]: multi-layer approach to this problem. And some of this is fundamental, some of this is stuff we've
+[24:21] -> [24:26]: known for a long time, but it's taken on a much greater urgency. The first and most important is that
+[24:27] -> [24:33]: the days of updating your infrastructure once in a while, like every year or 18 months or two years,
+[24:33] -> [24:38]: those days are gone, and we need much more frequent updates to all of the infrastructure,
+[24:38] -> [24:42]: as well as the applications that are running on it. Okay, that's fundamental. Now, in between those
+[24:42] -> [24:49]: updates, having the ability to apply a dynamic compensating control like we can do with Live Protect,
+[24:49] -> [24:54]: or like we can do for applications with HyperShield, that's also a huge step forward.
+[24:54] -> [25:01]: And then having the ability to implement common-sense security hygiene, like segmentation,
+[25:02] -> [25:06]: limit the blast radius, because as good as we are at trying to shield these vulnerabilities,
+[25:06] -> [25:12]: we know there are going to be vulnerabilities that the attackers are going to find before those
+[25:12] -> [25:15]: shields are in place, and the attackers are going to get in. That's the principle of zero trust.
+[25:16] -> [25:21]: So let's pay a lot of attention to this, put the segmentation in place, and then kind of at the
+[25:21] -> [25:27]: top of the stack, we're putting a lot of energy into building automated AI-powered detections that
+[25:27] -> [25:32]: can run in the sock, that can look for these kind of anomalies, and identify when a compromise
+[25:32] -> [25:38]: has happened so that we can then go into remediate. So multiple layers of defense here, all of which
+[25:38] -> [25:42]: matter, and all of which need to be done in a coordinated and thoughtful fashion.
+[25:42] -> [25:48]: Russ, if you could maybe share with us your view of what does a customer need to think about,
+[25:48] -> [25:53]: what is going to change? Maybe even within Cisco IT, what are we doing differently to manage
+[25:53] -> [25:59]: our own infrastructure? Sure, so I've got a number of just no regret items that we're advising
+[25:59] -> [26:06]: customers to undertake, and this is gathered from many customer conversations and customer visits
+[26:06] -> [26:10]: I've done over the last few weeks. So this has been refined and tested and challenged, and we
+[26:10] -> [26:15]: have general agreement that these are the right things. So one segmentation, as we talked about,
+[26:16] -> [26:23]: multi-factor authentication everywhere you can do it, solid inventory and asset management,
+[26:23] -> [26:27]: understand where things are, categorize the risk of that asset, be it an application, a device,
+[26:27] -> [26:35]: or whatever it is, and really challenge your operations team to log in and refine what the
+[26:35] -> [26:41]: software qualification looks like, how to speed that up, think about using AI tools, the things
+[26:41] -> [26:46]: we've talked about for the last 30 minutes, how I can speed software qualification up,
+[26:46] -> [26:51]: configuration management, all of those hygiene things, and then more importantly than all of it,
+[26:52] -> [26:59]: is be willing and be open to expand your risk window a bit to take software faster. The
+[26:59] -> [27:04]: adversaries are going to be moving faster than all of us, and we have to go defend this,
+[27:04] -> [27:09]: and it's going to mean some risk, I think, in taking upgrades and taking making changes in
+[27:09] -> [27:15]: the networks, this is nothing that my boss Anthony Greco is not asking Cisco to do. We're doing the
+[27:15] -> [27:21]: same thing to ourselves. We are in this with you. We have, we are a large enterprise network,
+[27:21] -> [27:26]: we have many suppliers, so we're only receiving it as well, and this is exactly what we're doing.
+[27:27] -> [27:32]: Okay, Russ, we covered a lot of ground here, and the changes that are happening in the industry,
+[27:32] -> [27:35]: these are significant. I've been doing this for a long time, and I've not experienced any kind of
+[27:35] -> [27:42]: change at the pace that we're seeing. As I think about what's the one thing I want to leave,
+[27:42] -> [27:49]: our customers walk away thinking about is that we together need a new operating model for
+[27:49] -> [27:55]: infrastructure, and the old model of like hard knit, prove it, and then don't touch it,
+[27:55] -> [28:00]: that model doesn't work anymore. We're going to move to a new model together. We're going to be
+[28:00] -> [28:07]: working with you, our customers, to take lots of smaller changes, and in between those changes,
+[28:07] -> [28:12]: having the ability to apply a compensated control to the infrastructure while the infrastructure
+[28:12] -> [28:19]: is running, right, using things like live protect to put that finger in the dieg to plug those holes
+[28:19] -> [28:26]: as we find those holes, that has to be the new operating model going forward. And I think once
+[28:26] -> [28:30]: we get comfortable with that, we're all going to be better off. Like the upgrades are going to be
+[28:30] -> [28:36]: smoother and easier. You don't have this got wrenching change and will be much more resilient
+[28:36] -> [28:41]: in the face of an adversary that has remarkable amounts of automation with these tools.
+[28:41] -> [28:47]: Would you agree with that, Russ? I agree with that hardly. The only new answer that I would put to
+[28:47] -> [28:53]: that is the summer of turbulence, the upgrades and the changes are going to be more significant.
+[28:53] -> [28:59]: We have to get over the volumetric hump and then we will move into what I hope that we believe
+[28:59] -> [29:05]: is more normal cadence. Yes, I share your pain. We're going to be here for you all during the summer
+[29:05] -> [29:11]: of turbulence and make that process as smooth as easy as possible. And thanks to all of our listeners
+[29:11] -> [29:16]: for tuning in. And the one thing I'll tell you is things are changing and changing rapidly.
+[29:16] -> [29:21]: As a market leader at Cisco, we're going to continue to innovate here and we're going to continue
+[29:21] -> [29:25]: to communicate with you about these changes and what the impact that's going to have on your
+[29:25] -> [29:27]: operations. So stay tuned.

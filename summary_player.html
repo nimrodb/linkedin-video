@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glasswing: Mythos Claims Interactive Player</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: rgba(13, 17, 28, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --color-cyan: #00e5ff;
+            --color-purple: #9d4edd;
+            --color-red: #ff3b30;
+            --color-green: #34c759;
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 229, 255, 0.04) 0%, transparent 40%);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Layout Grid */
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Column: Claims & Analysis */
+        .left-col {
+            width: 55%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 3rem;
+            border-right: 1px solid var(--border-color);
+        }
+
+        /* Right Column: Sticky Video Player */
+        .right-col {
+            width: 45%;
+            height: 100%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Typography & Headings */
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.1) 0%, rgba(157, 78, 221, 0.1) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--color-cyan);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2.25rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .linkedin-link {
+            color: var(--color-cyan);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .linkedin-link:hover {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .linkedin-link.campaign-post {
+            color: var(--color-purple);
+        }
+
+        .linkedin-link.campaign-post:hover {
+            text-shadow: 0 0 8px rgba(157, 78, 221, 0.6);
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+            color: var(--color-cyan);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Claims styling */
+        .claim-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .claim-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .claim-card h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        /* Timecode link button styling */
+        .timecode-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--color-cyan);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            margin: 0.2rem;
+        }
+
+        .timecode-link:hover {
+            background: var(--color-cyan);
+            color: #000;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .timecode-link.active {
+            background: var(--color-purple);
+            border-color: var(--color-purple);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+        }
+
+        /* Video Player panel styling */
+        .player-wrapper {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+            outline: none;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        .playing-indicator {
+            margin-top: 1.5rem;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        #current-topic {
+            color: var(--color-cyan);
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar for left column */
+        .left-col::-webkit-scrollbar {
+            width: 8px;
+        }
+        .left-col::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .left-col::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        .left-col::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Left Side: Interactive Claims and Text -->
+        <div class="left-col">
+            <header>
+                <div class="badge">Cisco Webinar Companion</div>
+                <h1>Glasswing: Mythos Demands a New Model for Infrastructure</h1>
+                <div style="margin: 0.75rem 0 1rem 0; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                    <a href="https://www.linkedin.com/events/7462248320984399872/" target="_blank" class="linkedin-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        View Original Cisco Webinar on LinkedIn ↗
+                    </a>
+                    <span style="color: var(--border-color); font-size: 1.2rem;">|</span>
+                    <a href="https://www.linkedin.com/posts/cisco-serviceprovider-networksecurity-ugcPost-7465764454928957440-0Kac/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAALmBABFwQ6RY8eD3n9nahTMOX3oYxUwt0" target="_blank" class="linkedin-link campaign-post">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        View Cisco's Campaign Post on LinkedIn ↗
+                    </a>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Click any timecode in the analysis below to play that specific segment of the video.</p>
+            </header>
+
+            <button class="timecode-link" onclick="seekVideo(0)">[00:00] Play Intro</button>
+
+            <h2>Main Claims Analysis</h2>
+
+            <!-- Claim 1 -->
+            <div class="claim-card">
+                <h3>1. Frontier AI has Crossed a Capability Threshold</h3>
+                <p>AI models (like Anthropic's Claude Mythos) have created a "step function increase" in software analysis speed and quality. Unlike older tools, they can read and comprehend complex, multi-million-line legacy codebases in their entirety.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(195)">[03:15] Step-function model increases</button>
+                    <button class="timecode-link" onclick="seekVideo(332)">[05:32] Understanding complex codebases</button>
+                    <button class="timecode-link" onclick="seekVideo(365)">[06:05] Finding zero-days humans missed</button>
+                </div>
+            </div>
+
+            <!-- Claim 2 -->
+            <div class="claim-card">
+                <h3>2. Exploit Cycles Happen at "Machine Speed"</h3>
+                <p>Adversaries armed with AI can find bugs in days and build exploit chains/proofs-of-concept in hours. This means defenders must qualify and patch software at machine speed, rendering slow manual verification obsolete.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(101)">[01:41] Exploit cycles at hours & days</button>
+                    <button class="timecode-link" onclick="seekVideo(125)">[02:05] The volumetric hump of patching</button>
+                    <button class="timecode-link" onclick="seekVideo(456)">[07:36] Live testing & agentic exploits</button>
+                </div>
+            </div>
+
+            <!-- Claim 3 -->
+            <div class="claim-card">
+                <h3>3. The Traditional Operating Model is Dead</h3>
+                <p>The standard methodology of "harden the network edge, qualification-test it for months, and never touch it again" is no longer viable. Continuous upgrades using a CI/CD philosophy are now mandatory to stay current with disclosures.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(728)">[12:08] Shifting to a CI/CD philosophy</button>
+                    <button class="timecode-link" onclick="seekVideo(816)">[13:36] Five-nines availability & upgrading in stages</button>
+                    <button class="timecode-link" onclick="seekVideo(870)">[14:30] Overcoming the bias to avoid upgrades</button>
+                    <button class="timecode-link" onclick="seekVideo(1662)">[27:42] Summary: The new operating model</button>
+                </div>
+            </div>
+
+            <!-- Claim 4 -->
+            <div class="claim-card">
+                <h3>4. eBPF Vulnerability Shielding (Nexus OS Case Study)</h3>
+                <p>Cisco explains how they embedded eBPF-based agents (Tetragon) into Nexus OS. When a vulnerability is found in the OS, they can push a pinpoint policy change to shield the system in real-time, with zero CPU impact and without rebooting the switch/router.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(887)">[14:47] Embedding Tetragon agent into Nexus OS</button>
+                    <button class="timecode-link" onclick="seekVideo(953)">[15:53] Deploying live vulnerability shields</button>
+                </div>
+            </div>
+
+            <!-- Claim 5 -->
+            <div class="claim-card">
+                <h3>5. Legacy, EOL, and End-of-Support Systems are High Risk</h3>
+                <p>Because legacy systems do not possess the modern architecture to support eBPF shielding, containerized segmentation, or automated rolling updates, they cannot be defended and must be migrated out of the network immediately.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(1040)">[17:20] Security hygiene & migrating out EOL gear</button>
+                    <button class="timecode-link" onclick="seekVideo(1112)">[18:32] API-based exploits on running systems</button>
+                </div>
+            </div>
+
+            <!-- Claim 6 -->
+            <div class="claim-card">
+                <h3>6. Fine-Grained Edge Segmentation (Cisco HyperShield)</h3>
+                <p>Assuming endpoints will eventually be breached, micro-segmentation is critical. Cisco outlines how stateful firewalls on every switch port (HyperShield/smart switches) isolate and limit the blast radius of any successful exploit.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Key Segments:</span>
+                    <button class="timecode-link" onclick="seekVideo(1284)">[21:24] Segmentation, Zero Trust & blast radius</button>
+                    <button class="timecode-link" onclick="seekVideo(1542)">[25:42] Recommended no-regret security actions</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Sticky Video Player -->
+        <div class="right-col">
+            <div class="player-wrapper">
+                <video id="video-player" controls preload="auto">
+                    <source src="Glasswing： Mythos demands a new model for infrastructure [7462248320984399872].mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="playing-indicator">
+                Active Topic: <span id="current-topic">Introduction</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video-player');
+        
+        // Seek to specific time (seconds) and play
+        function seekVideo(seconds) {
+            video.currentTime = seconds;
+            video.play();
+            updateActiveTimecode(seconds);
+        }
+
+        // Highlight active button based on time
+        function updateActiveTimecode(time) {
+            const buttons = document.querySelectorAll('.timecode-link');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Find closest matching timecode that is smaller/equal to current time
+            let activeBtn = null;
+            let maxSec = -1;
+
+            buttons.forEach(btn => {
+                // Extract seconds from the onclick attribute
+                const match = btn.getAttribute('onclick').match(/seekVideo\((\d+)\)/);
+                if (match) {
+                    const btnSec = parseInt(match[1]);
+                    if (time >= btnSec && btnSec > maxSec) {
+                        maxSec = btnSec;
+                        activeBtn = btn;
+                    }
+                }
+            });
+
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                
+                // Update topic indicator text
+                const card = activeBtn.closest('.claim-card');
+                if (card) {
+                    const claimTitle = card.querySelector('h3').innerText;
+                    document.getElementById('current-topic').innerText = claimTitle.substring(3); // Remove index prefix
+                } else {
+                    document.getElementById('current-topic').innerText = "Introduction / Overview";
+                }
+            }
+        }
+
+        // Listen for video time changes to update highlights in real-time
+        video.addEventListener('timeupdate', () => {
+            updateActiveTimecode(video.currentTime);
+        });
+    </script>
+</body>
+</html>

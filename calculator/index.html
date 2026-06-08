@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMTS Mythos Exposure Calculator | Harmonic cOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="badge">The Post-Mythos Security Threat</div>
+            <h1>CMTS Mythos Exposure Calculator</h1>
+            <p class="subtitle">Calculate your vulnerability exposure window and financial risk under AI-speed exploit cycles compared to <span>Harmonic cOS</span>.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="calculator-grid">
+            
+            <!-- Left Side: Interactive Input Panel -->
+            <div class="card" id="input-card">
+                <h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                    Network Architecture Inputs
+                </h2>
+                
+                <!-- Platform Choice -->
+                <div class="input-group">
+                    <label style="display: block; margin-bottom: 0.75rem;">Current CMTS Platform</label>
+                    <div class="platform-group">
+                        <button class="platform-btn active" id="btn-cbr8" onclick="setPlatform('cbr8')">
+                            <span class="platform-name">Cisco cBR-8</span>
+                            <span class="platform-status">End-of-Sale / Legacy OS</span>
+                        </button>
+                        <button class="platform-btn" id="btn-e6000" onclick="setPlatform('e6000')">
+                            <span class="platform-name">CommScope E6000</span>
+                            <span class="platform-status">Monolithic Chassis</span>
+                        </button>
+                        <button class="platform-btn" id="btn-legacy" onclick="setPlatform('legacy')">
+                            <span class="platform-name">Other Chassis</span>
+                            <span class="platform-status">Proprietary / Monolithic</span>
+                        </button>
+                        <button class="platform-btn hcos" id="btn-hcos" onclick="setPlatform('hcos')">
+                            <span class="platform-name">Harmonic cOS</span>
+                            <span class="platform-status">Virtualized / CI-CD</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slider 1: Active CMTS Nodes -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="input-nodes">Active CMTS Nodes</label>
+                        <span class="slider-val" id="val-nodes">250</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-nodes" min="10" max="2000" value="250" step="10" oninput="updateCalculations()">
+                    </div>
+                    <p class="slider-desc">The total number of virtual or physical nodes currently active at your network edge.</p>
+                </div>
+
+                <!-- Slider 2: Patching Cycle Frequency -->
+                <div class="input-group" id="group-cadence">
+                    <div class="input-header">
+                        <label for="input-cadence">Software Upgrade Cadence</label>
+                        <span class="slider-val" id="val-cadence">180 days</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-cadence" min="7" max="365" value="180" step="1" oninput="updateCalculations()">
+                    </div>
+                    <p class="slider-desc">How often you upgrade your CMTS software/firmware across your production network (e.g. 180 days = semi-annually).</p>
+                </div>
+
+                <!-- Slider 3: Patch Qualification & Deployment Time -->
+                <div class="input-group" id="group-deploy">
+                    <div class="input-header">
+                        <label for="input-deploy">CVE Patch Deployment Time</label>
+                        <span class="slider-val" id="val-deploy">60 days</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="input-deploy" min="1" max="90" value="60" step="1" oninput="updateCalculations()">
+                    </div>
+                    <p class="slider-desc">The average duration required to validate, qualify, and roll out a critical security patch once released by the vendor.</p>
+                </div>
+            </div>
+            
+            <!-- Right Side: Risk & Exposure Report Card -->
+            <div class="card results-card" id="results-card">
+                <div class="score-display">
+                    <div class="score-lbl">
+                        <span>Security Posture Rating</span>
+                        <span id="score-text">Extreme Vulnerability Risk</span>
+                    </div>
+                    <div class="grade-badge" id="grade-badge">F</div>
+                </div>
+
+                <!-- Metric 1: Vulnerability Exposure Window -->
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span class="metric-name">Average Exposure Window per CVE</span>
+                        <span class="metric-val" id="res-exposure">150 Days</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill critical" id="bar-exposure" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <!-- Metric 2: Exploit Blast Radius -->
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span class="metric-name">Chassis Blast Radius (OS Isolation)</span>
+                        <span class="metric-val" id="res-blast">100% (Monolithic OS)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill critical" id="bar-blast" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Metric 3: Financial Exposure Risk -->
+                <div class="metric-row">
+                    <div class="metric-header">
+                        <span class="metric-name">Est. Security Breach Exposure</span>
+                        <span class="metric-val text-red" id="res-financial">$3,000,000</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill critical" id="bar-financial" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Action Recommendation Callout -->
+                <div class="action-box" id="action-box">
+                    <div class="action-icon" id="action-icon">⚠️</div>
+                    <div class="action-content">
+                        <h3 id="action-title">Critical Migration Mandatory</h3>
+                        <p id="action-desc">Staying on a legacy, non-containerized chassis running on monolithic firmware means zero-day exploits discovered at AI-speed remain unshielded in your network for an average of 5 months. Immediate software-defined virtualization is required.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full-Width: Comparative Visual Panel -->
+            <div class="card comparison-panel">
+                <h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    The Architecture Shift: Legacy Chassis vs. Harmonic cOS
+                </h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Under Cisco's security recommendations for the post-Mythos era, rigid hardware-based architectures represent a severe business risk. Here is how virtualizing with Harmonic cOS transforms your security posture:</p>
+                
+                <div class="comparison-box">
+                    <!-- Legacy Box -->
+                    <div class="comp-card legacy">
+                        <div class="comp-header text-red">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                            Legacy Hardware Chassis
+                        </div>
+                        <ul class="comp-list">
+                            <li><strong>EOL / End-of-Sale Status:</strong> Systems like the Cisco cBR-8 are retired; legacy codebases are highly vulnerable to AI-speed reverse engineering.</li>
+                            <li><strong>No Real-time Shielding:</strong> Lacks modern eBPF and runtime kernel controls to deploy emergency vulnerability shields without reboots.</li>
+                            <li><strong>Slow Monolithic Patches:</strong> Patching cycles require months of validation, leading to massive exposure windows (100+ days).</li>
+                            <li><strong>100% Blast Radius:</strong> Compromise of the monolithic kernel grants full router access, exposing the entire subscriber footprint.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Harmonic cOS Box -->
+                    <div class="comp-card harmonic">
+                        <div class="comp-header text-cyan">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            Harmonic cOS Platform
+                        </div>
+                        <ul class="comp-list">
+                            <li><strong>Continuous Upgrades:</strong> Built on a modern containerized Linux kernel, fully aligned with rapid, low-risk CI/CD patching.</li>
+                            <li><strong>AI-Native Mitigation:</strong> eBPF integration allows live, instant vulnerability shielding without disrupting subscriber traffic.</li>
+                            <li><strong>Zero-Disruption Deployments:</strong> Dynamic, rolling updates decouple hardware from software and deliver hitless upgrades.</li>
+                            <li><strong>Isolated Blast Radius:</strong> Containerization restricts exploits to individual nodes (<1% blast radius), keeping the core network secure.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Call To Action -->
+        <div class="cta-container">
+            <button class="cta-btn" onclick="window.location.href='mailto:sales@harmonicinc.com?subject=Harmonic cOS CMTS Migration &body=Hi Harmonic, we would like to schedule a security briefing to discuss migrating our legacy CMTS chassis to cOS in light of the Mythos security risk.'">
+                Schedule a cOS Security Briefing
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Based on the Project Glasswing security framework and industry-best practices for next-generation virtualized CMTS deployments.</p>
+            <p style="margin-top: 0.5rem;"><a href="https://www.harmonicinc.com" target="_blank">harmonicinc.com</a> | &copy; 2026 Harmonic Inc. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
